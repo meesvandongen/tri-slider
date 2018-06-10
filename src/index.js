@@ -65,13 +65,6 @@ export default class TriSlider extends Component {
     ],
   }
 
-  componentDidMount = () => {
-    this.bounds = this.slider.current.getBoundingClientRect();
-  }
-  componentDidUpdate = () => {
-    this.bounds = this.slider.current.getBoundingClientRect();
-  }
-
   onMouseDown = (e) => {
     this.onMouseMove(e);
     document.addEventListener('mouseup', this.onMouseUp);
@@ -84,6 +77,7 @@ export default class TriSlider extends Component {
     e.preventDefault();
   }
   onMouseMove = (e) => {
+
     let ratios;
     if (this.props.isThreeWay) {
       const clampedRelativeCoords = clampTriangle(
@@ -156,7 +150,7 @@ export default class TriSlider extends Component {
   isControlled = () => this.props.value !== undefined
 
   relativeCoords = (event) => {
-    const { bounds } = this;
+    const bounds = this.slider.current.getBoundingClientRect();
     const x = event.clientX - bounds.left;
     const y = event.clientY - bounds.top;
     return { x, y };
@@ -167,7 +161,7 @@ export default class TriSlider extends Component {
     if (this.props.isThreeWay) {
       return {
         x: currentCoords.x,
-        y: `${(currentCoords.y / heightFromTriangleWidth(this.props.size))*100  }%`,
+        y: `${(currentCoords.y / heightFromTriangleWidth(this.props.size)) * 100}%`,
       };
     }
     const horizontalSlice = widthForCurrentHeight(
