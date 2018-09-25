@@ -248,13 +248,13 @@ export default class TriSlider extends Component {
     const renderableCoords = this.renderableCoords();
     const getAValue = () => {
       if (!this.props.isThreeWay) {
-        return renderableCoords.x / this.props.size;
+        return 1- (renderableCoords.x / this.props.size);
       }
       return this.getCurrentRatios()[0];
     };
     const getBValue = () => {
       if (!this.props.isThreeWay) {
-        return 1 - (renderableCoords.x / this.props.size);
+        return renderableCoords.x / this.props.size;
       }
       return this.getCurrentRatios()[1];
     }
@@ -283,7 +283,16 @@ export default class TriSlider extends Component {
                 ? 'polygon(50% 0, 50% 0, 100% 100%, 0% 100%)'
                 : 'polygon(0 0, 100% 0, 100% 100%, 0% 100%)',
               background:
-                'conic-gradient(at 50% 66.666%, rgb(139, 53, 204), rgb(81, 204, 53),rgb(199, 27, 27), rgb(139, 53, 204))',
+              `
+                radial-gradient(circle at top, #ff0000, transparent),
+                radial-gradient(circle at left bottom, #00ff00, transparent),
+                radial-gradient(circle at right bottom, #0000ff, transparent)
+              `,
+              // `
+              // radial-gradient(circle at 50% 66.66%, white, black 80%), 
+              // conic-gradient(at 50% 66.6666% , purple, lime, blue, purple) // Conic gradients are not supported yet :(
+              // `,
+              backgroundBlendMode: 'screen',
               transition: 'all 0.2s ease, width 0.2s ease',
               ...style,
             }}

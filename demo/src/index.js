@@ -6,17 +6,13 @@ import Slider from '../../src';
 class Demo extends Component {
   state = {
     threeWay: true,
-    value: [0, 0, 0],
+    value: [0.33, 0.33, 0.33],
   };
   render() {
     return (
       <div>
         <h1>tri-slider Demo</h1>
-        <button
-          onClick={() => this.setState({ threeWay: !this.state.threeWay })}
-        >
-          fds
-        </button>
+        <button onClick={() => this.setState({ threeWay: !this.state.threeWay })}>fds</button>
         <Slider
           isThreeWay={this.state.threeWay}
           onChange={e => this.setState({ value: e })}
