@@ -21,9 +21,9 @@ class Demo extends Component {
           isThreeWay={this.state.threeWay}
           onChange={e => this.setState({ value: e })}
           value={this.state.value}
-          labelA={valueA => `${+(valueA * 100).toFixed(2)}%`}
-          labelB={valueA => `${+(valueA * 100).toFixed(2)}%`}
-          labelC={valueA => `${+(valueA * 100).toFixed(2)}%`}
+          labelA={valueA => `${+(valueA * 100).toFixed()}%`}
+          labelB={valueA => `${+(valueA * 100).toFixed()}%`}
+          labelC={valueA => `${+(valueA * 100).toFixed()}%`}
         />
       </div>
     );
