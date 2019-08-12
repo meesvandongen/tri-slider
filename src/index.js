@@ -23,8 +23,8 @@ const snapAt = (values, snappingPoint) => {
   return values;
 };
 
-const snappedValues = (values) => {
-  snappingPoints.forEach((snappingPoint) => {
+const snappedValues = values => {
+  snappingPoints.forEach(snappingPoint => {
     values = snapAt(values, snappingPoint);
   });
   return values;
@@ -37,13 +37,21 @@ const clamp = (val, min, max) => {
 };
 
 const widthForCurrentHeight = (maxWidth, currentHeight) =>
-  clamp(maxWidth * (currentHeight / heightFromTriangleWidth(maxWidth)), 0, maxWidth);
+  clamp(
+    maxWidth * (currentHeight / heightFromTriangleWidth(maxWidth)),
+    0,
+    maxWidth,
+  );
 
 const clampTriangle = ({ x, y }, width) => {
   const horizontalSlice = widthForCurrentHeight(width, y);
   const height = heightFromTriangleWidth(width);
   return {
-    x: clamp(x, (width - horizontalSlice) / 2, (width - horizontalSlice) / 2 + horizontalSlice),
+    x: clamp(
+      x,
+      (width - horizontalSlice) / 2,
+      (width - horizontalSlice) / 2 + horizontalSlice,
+    ),
     y: clamp(y, 0, height),
   };
 };
@@ -73,7 +81,11 @@ export default class TriSlider extends Component {
       />
     ),
     size: 400,
-    backgroundColor: '#666',
+    backgroundColor: `
+      radial-gradient(circle at top, #ff0000, transparent),
+      radial-gradient(circle at left bottom, #00ff00, transparent),
+      radial-gradient(circle at right bottom, #0000ff, transparent)
+    `,
     style: {},
     isThreeWay: true,
     value: undefined,
@@ -89,18 +101,18 @@ export default class TriSlider extends Component {
     ratios: [0.33, 0.33, 0.33],
   };
 
-  onMouseDown = (e) => {
+  onMouseDown = e => {
     this.onMouseMove(e);
     document.addEventListener('mouseup', this.onMouseUp);
     document.addEventListener('mousemove', this.onMouseMove);
     e.preventDefault();
   };
-  onMouseUp = (e) => {
+  onMouseUp = e => {
     document.removeEventListener('mouseup', this.onMouseUp);
     document.removeEventListener('mousemove', this.onMouseMove);
     e.preventDefault();
   };
-  onMouseMove = (e) => {
+  onMouseMove = e => {
     let ratios;
     const currentRatios = this.getCurrentRatios();
     const nextCoords = this.relativeCoords(e);
@@ -108,7 +120,11 @@ export default class TriSlider extends Component {
       const clampedRelativeCoords = clampTriangle(nextCoords, this.props.size);
       ratios = this.ratiosFromCoords(clampedRelativeCoords);
     } else {
-      const nextHorizontalPosition = clamp(nextCoords.x / this.props.size, 0, 1);
+      const nextHorizontalPosition = clamp(
+        nextCoords.x / this.props.size,
+        0,
+        1,
+      );
       if (nextHorizontalPosition < 0.5) {
         const R = nextHorizontalPosition / 0.5;
         if (currentRatios[2] === 0) {
@@ -117,7 +133,8 @@ export default class TriSlider extends Component {
           const C = 0;
           ratios = [A, B, C];
         } else {
-          const N = Math.max(currentRatios[0], currentRatios[1]) / currentRatios[2];
+          const N =
+            Math.max(currentRatios[0], currentRatios[1]) / currentRatios[2];
           const C = 1 / (R * N + N + 1);
           const A = N * C;
           const B = R * A;
@@ -132,7 +149,8 @@ export default class TriSlider extends Component {
           const C = 0;
           ratios = [A, B, C];
         } else {
-          const N = Math.max(currentRatios[0], currentRatios[1]) / currentRatios[2];
+          const N =
+            Math.max(currentRatios[0], currentRatios[1]) / currentRatios[2];
           const C = 1 / (R * N + N + 1);
           const B = N * C;
           const A = R * B;
@@ -177,7 +195,7 @@ export default class TriSlider extends Component {
     ];
   };
 
-  coordsFromRatios = (ratios) => {
+  coordsFromRatios = ratios => {
     const height = heightFromTriangleWidth(this.props.size);
     if (this.props.isThreeWay) {
       const y = height - (1 - ratios[2]) * height;
@@ -222,7 +240,7 @@ export default class TriSlider extends Component {
 
   isControlled = () => this.props.value !== undefined;
 
-  relativeCoords = (event) => {
+  relativeCoords = event => {
     const bounds = this.slider.current.getBoundingClientRect();
     const x = event.clientX - bounds.left;
     const y = event.clientY - bounds.top;
@@ -235,20 +253,19 @@ export default class TriSlider extends Component {
     if (this.props.isThreeWay) {
       return {
         x: currentCoords.x,
-        y: `${(currentCoords.y / heightFromTriangleWidth(this.props.size)) * 100}%`,
+        y: `${(currentCoords.y / heightFromTriangleWidth(this.props.size)) *
+          100}%`,
       };
     }
     return this.coordsFromRatios(currentRatios);
   };
 
   render = () => {
-    const {
-      size, style, knob, isThreeWay, backgroundColor,
-    } = this.props;
+    const { size, style, knob, isThreeWay, backgroundColor } = this.props;
     const renderableCoords = this.renderableCoords();
     const getAValue = () => {
       if (!this.props.isThreeWay) {
-        return 1- (renderableCoords.x / this.props.size);
+        return 1 - renderableCoords.x / this.props.size;
       }
       return this.getCurrentRatios()[0];
     };
@@ -257,7 +274,7 @@ export default class TriSlider extends Component {
         return renderableCoords.x / this.props.size;
       }
       return this.getCurrentRatios()[1];
-    }
+    };
     return (
       <div
         style={{
@@ -282,21 +299,16 @@ export default class TriSlider extends Component {
               clipPath: isThreeWay
                 ? 'polygon(50% 0, 50% 0, 100% 100%, 0% 100%)'
                 : 'polygon(0 0, 100% 0, 100% 100%, 0% 100%)',
-              background:
-              `
-                radial-gradient(circle at top, #ff0000, transparent),
-                radial-gradient(circle at left bottom, #00ff00, transparent),
-                radial-gradient(circle at right bottom, #0000ff, transparent)
-              `,
+              background: backgroundColor,
               // `
-              // radial-gradient(circle at 50% 66.66%, white, black 80%), 
+              // radial-gradient(circle at 50% 66.66%, white, black 80%),
               // conic-gradient(at 50% 66.6666% , purple, lime, blue, purple) // Conic gradients are not supported yet :(
               // `,
               backgroundBlendMode: 'screen',
               transition: 'all 0.2s ease, width 0.2s ease',
               ...style,
             }}
-            role="grid"
+            role='grid'
             tabIndex={0}
             ref={this.slider}
             onMouseDown={this.onMouseDown}
@@ -319,7 +331,9 @@ export default class TriSlider extends Component {
           }}
         >
           <span>{this.props.labelA(getAValue())}</span>
-          <span style={{ float: 'right' }}>{this.props.labelB(getBValue())}</span>
+          <span style={{ float: 'right' }}>
+            {this.props.labelB(getBValue())}
+          </span>
         </div>
       </div>
     );
