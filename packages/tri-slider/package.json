@@ -1,6 +1,6 @@
 {
   "name": "tri-slider",
-  "version": "1.1.2",
+  "version": "2.0.0",
   "description": "A three-way (ternary) slider React component: balance three values that always add up to 100%.",
   "keywords": [
     "balance",
