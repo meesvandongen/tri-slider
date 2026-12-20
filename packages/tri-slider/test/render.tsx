@@ -2,6 +2,9 @@ import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach } from 'vite-plus/test';
 
+// Tells React that this environment wraps updates in act().
+(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+
 const mounted: { root: Root; container: HTMLElement }[] = [];
 
 afterEach(() => {

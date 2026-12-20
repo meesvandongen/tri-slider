@@ -5,7 +5,7 @@ coverage
 .DS_Store
 .wrangler
 __screenshots__
-.vitest-attachments
+.vitest
 
 # Copied in from the repo root by `prepack`
 packages/tri-slider/README.md
